@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Note App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        #noteInput {
+            width: 100%;
+            height: 100px;
+            margin-bottom: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        #saveButton, #clearButton {
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            background-color: #6200ea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        #saveButton:hover, #clearButton:hover {
+            background-color: #3700b3;
+        }
+        #notesList {
+            margin-top: 20px;
+        }
+        .note {
+            background-color: white;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Note App</h1>
+    <textarea id="noteInput" placeholder="Write your note here..."></textarea>
+    <button id="saveButton">Save Note</button>
+    <button id="clearButton">Clear All Notes</button>
+    <div id="notesList"></div>
+
+    <script>
+        // Load notes from localStorage when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNotes();
+        });
+
+        // Save button event listener
+        document.getElementById('saveButton').addEventListener('click', () => {
+            const noteInput = document.getElementById('noteInput');
+            const noteText = noteInput.value.trim();
+            if (noteText) {
+                saveNote(noteText);
+                noteInput.value = '';
+                loadNotes();
+            }
+        });
+
+        // Clear button event listener
+        document.getElementById('clearButton').addEventListener('click', () => {
+            localStorage.removeItem('notes');
+            loadNotes();
+        });
+
+        // Function to save a note to localStorage
+        function saveNote(note) {
+            let notes = JSON.parse(localStorage.getItem('notes')) || [];
+            notes.push({ text: note, timestamp: new Date().toLocaleString() });
+            localStorage.setItem('notes', JSON.stringify(notes));
+        }
+
+        // Function to load and display notes
+        function loadNotes() {
+            const notesList = document.getElementById('notesList');
+            const notes = JSON.parse(localStorage.getItem('notes')) || [];
+            notesList.innerHTML = '';
+            notes.forEach(note => {
+                const noteDiv = document.createElement('div');
+                noteDiv.className = 'note';
+                noteDiv.innerHTML = `<strong>${note.timestamp}</strong><p>${note.text}</p>`;
+                notesList.appendChild(noteDiv);
+            });
+        }
+    </script>
+</body>
+</html>
