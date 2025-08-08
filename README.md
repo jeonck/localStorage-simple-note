@@ -1,0 +1,1 @@
+# localStorage-simple-note
